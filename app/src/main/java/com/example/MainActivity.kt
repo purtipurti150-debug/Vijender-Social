@@ -56,6 +56,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.compose.material3.Surface
 import com.example.modules.admin.AdminPanelScreen
 import com.example.modules.auth.GoogleAuthScreen
 import com.example.modules.auth.signOutGoogle
@@ -80,6 +81,7 @@ import com.example.modules.story.AddStoryDialog
 import com.example.modules.story.StoryViewerDialog
 import com.example.ui.theme.VijenderSocialTheme
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.auth
@@ -106,6 +108,32 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val firebaseReady = runCatching {
+            FirebaseApp.initializeApp(applicationContext) != null
+        }.getOrDefault(false)
+        if (!firebaseReady) {
+            setContent {
+                VijenderSocialTheme(darkTheme = isSystemInDarkTheme()) {
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(24.dp),
+                            contentAlignment = androidx.compose.ui.Alignment.Center
+                        ) {
+                            Text(
+                                text = "Firebase configuration missing.\nAdd app/google-services.json and rebuild the APK.",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                        }
+                    }
+                }
+            }
+            return
+        }
         setContent {
             val authUser by remember { Firebase.auth.authStateFlow() }
                 .collectAsStateWithLifecycle(initialValue = Firebase.auth.currentUser)
