@@ -51,11 +51,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "332413491772-6uq2r1thuh0u8raft56v6a74o963t22a.apps.googleusercontent.com",
+          "client_id": "332413491772-aoqu01bi2cja329b6l8gnu7shkfvjmas.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.aistudio.vijendersocial.kpxrmv",
-            "certificate_hash": "bec082e55f700944d439f5fee92dd403b7e0ad71"
+            "certificate_hash": "a248f6c530d4128fa1f4d9d2569af5c510d5685a"
           }
         },
         {
