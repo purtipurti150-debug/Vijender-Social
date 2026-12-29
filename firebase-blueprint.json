@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Private user account, PII email, appearance, language, notification, and privacy settings stored strictly under the owner's UID.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "email": { "type": "string", "description": "PII strictly isolated to owner." },
+        "bio": { "type": "string" },
+        "location": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "languageCode": { "type": "string", "enum": ["HI", "EN", "HINGLISH"] },
+        "pushEnabled": { "type": "boolean" },
+        "likesAlerts": { "type": "boolean" },
+        "chatAlerts": { "type": "boolean" },
+        "privateAccount": { "type": "boolean" },
+        "readReceipts": { "type": "boolean" },
+        "allowMessageRequests": { "type": "boolean" },
+        "showActivityStatus": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "displayName", "handle", "themeMode", "languageCode", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII creator profile discoverable inside search and feed cards.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "bio": { "type": "string" },
+        "location": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "discoverable": { "type": "boolean" },
+        "verified": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "handle", "discoverable", "createdAt", "updatedAt"]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "Community feed post or short vertical reel.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorPhotoUrl": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "caption": { "type": "string" },
+        "category": { "type": "string" },
+        "tags": { "type": "string" },
+        "mediaKey": { "type": "string" },
+        "mediaLocalFile": { "type": "string" },
+        "reel": { "type": "boolean" },
+        "audioTitle": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "authorName", "authorHandle", "visibility", "caption", "category", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment nested inside a post.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "body": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "authorName", "authorHandle", "visibility", "body", "createdAt"]
+    },
+    "StoryItem": {
+      "title": "StoryItem",
+      "description": "File story metadata supporting uploads up to 50 MB (52,428,800 bytes) behaving as a 24h story.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorPhotoUrl": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "caption": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["IMAGE", "VIDEO", "AUDIO", "DOCUMENT"] },
+        "fileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "fileSizeBytes": { "type": "integer" },
+        "localFileName": { "type": "string" },
+        "mediaKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "authorName", "authorHandle", "visibility", "mediaType", "fileName", "mimeType", "fileSizeBytes", "createdAt", "updatedAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Personal or group chat room with bounded memberUids for fast secure rule checks.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "group": { "type": "boolean" },
+        "memberUids": { "type": "array" },
+        "lastMessage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "group", "memberUids", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a chat room with denormalized memberUids.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "body": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "senderName", "body", "memberUids", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "User-submitted report for admin moderation queue.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetPostId": { "type": "string" },
+        "targetAuthor": { "type": "string" },
+        "targetSummary": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetPostId", "targetAuthor", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "UserBookmark": {
+      "title": "UserBookmark",
+      "description": "Saved post reference owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "postId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "postId", "createdAt"]
+    },
+    "UserFollow": {
+      "title": "UserFollow",
+      "description": "Follow edge owned by the follower.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "targetUserId", "createdAt"]
+    },
+    "UserBlocked": {
+      "title": "UserBlocked",
+      "description": "Blocked user record owned by the blocker.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "targetName": { "type": "string" },
+        "targetHandle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "targetUserId", "targetName", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Owner-scoped activity notification.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "kind": { "type": "string", "enum": ["LIKE", "COMMENT", "FOLLOW", "STORY", "SYSTEM"] },
+        "actorName": { "type": "string" },
+        "message": { "type": "string" },
+        "seen": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kind", "actorName", "message", "seen", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "PrivateUser",
+      "description": "Owner-only profile & preferences (contains PII email)."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": "PublicProfile",
+      "description": "Discoverable non-PII creator profile."
+    },
+    "/posts/{postId}": {
+      "schema": "SocialPost",
+      "description": "Community feed posts and reels."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": "PostComment",
+      "description": "Public comments under each post."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": "UserBookmark",
+      "description": "Per-user like marker doc for atomic counting."
+    },
+    "/stories/{storyId}": {
+      "schema": "StoryItem",
+      "description": "Stories including uploaded files up to 50 MB."
+    },
+    "/chatRooms/{roomId}": {
+      "schema": "ChatRoom",
+      "description": "Direct and group chat rooms scoped by memberUids."
+    },
+    "/chatRooms/{roomId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages inside chat rooms with denormalized memberUids."
+    },
+    "/reports/{reportId}": {
+      "schema": "ModerationReport",
+      "description": "Moderation report queue."
+    },
+    "/users/{userId}/bookmarks/{postId}": {
+      "schema": "UserBookmark",
+      "description": "Saved post IDs."
+    },
+    "/users/{userId}/following/{targetUserId}": {
+      "schema": "UserFollow",
+      "description": "Creator follow graph edges."
+    },
+    "/users/{userId}/blocked/{targetUserId}": {
+      "schema": "UserBlocked",
+      "description": "Blocked creator list."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": "UserNotification",
+      "description": "Activity notifications inbox."
+    }
+  }
+}

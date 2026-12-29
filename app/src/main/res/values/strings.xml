@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">VIJENDER Social</string>
+    <string name="brand_wordmark">VIJENDER</string>
+    <string name="brand_subtitle">Social</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_reels">Reels</string>
+    <string name="nav_modules">Modules</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_profile">Profile</string>
+    <string name="create_post_title">Create Post</string>
+    <string name="modules_studio_title">20-Module Studio</string>
+    <string name="export_zip_label">Export ZIP</string>
+    <string name="export_pdf_label">Export PDF</string>
+    <string name="export_all_label">Export All 20 ZIPs</string>
+    <string name="local_mode_badge">On-Device Mode</string>
+    <string name="empty_feed_title">No posts match this filter</string>
+    <string name="empty_feed_subtitle">Create your first post or switch back to All.</string>
+    <string name="empty_saved_title">No saved posts yet</string>
+    <string name="empty_saved_subtitle">Bookmark posts from the feed or reels to keep them here.</string>
+    <string name="empty_search_title">No results found</string>
+    <string name="empty_search_subtitle">Try searching for a creator, tag, or module name.</string>
+    <string name="empty_reports_title">All clear!</string>
+    <string name="empty_reports_subtitle">No pending reports in the moderation queue.</string>
+    <string name="cd_search">Search posts, creators, and modules</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_create_post">Create a new post</string>
+    <string name="cd_like_post">Like post</string>
+    <string name="cd_comment_post">Open comments</string>
+    <string name="cd_save_post">Bookmark post</string>
+    <string name="cd_share_post">Share post</string>
+    <string name="cd_more_options">More post options</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_send_message">Send message</string>
+    <string name="cd_pick_media">Pick image from gallery</string>
+    <string name="cd_settings">Open settings</string>
+</resources>
